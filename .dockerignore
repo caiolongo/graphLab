@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-docker
+src-tauri/target
+src-tauri/gen
+.git
+.vscode
+*.log

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-datasource-save"
+description = "Enables the datasource_save command without any pre-configured scope."
+commands.allow = ["datasource_save"]
+
+[[permission]]
+identifier = "deny-datasource-save"
+description = "Denies the datasource_save command without any pre-configured scope."
+commands.deny = ["datasource_save"]

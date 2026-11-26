@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "IPC liberado só para a janela principal. Cards rodam em iframes sandbox sem acesso ao IPC.",
+  "windows": ["main"],
+  "permissions": ["core:default", "app-ipc"]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-datasource-list"
+description = "Enables the datasource_list command without any pre-configured scope."
+commands.allow = ["datasource_list"]
+
+[[permission]]
+identifier = "deny-datasource-list"
+description = "Denies the datasource_list command without any pre-configured scope."
+commands.deny = ["datasource_list"]

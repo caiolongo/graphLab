@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-datasource-test"
+description = "Enables the datasource_test command without any pre-configured scope."
+commands.allow = ["datasource_test"]
+
+[[permission]]
+identifier = "deny-datasource-test"
+description = "Denies the datasource_test command without any pre-configured scope."
+commands.deny = ["datasource_test"]

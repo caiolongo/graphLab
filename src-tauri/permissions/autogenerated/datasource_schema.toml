@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-datasource-schema"
+description = "Enables the datasource_schema command without any pre-configured scope."
+commands.allow = ["datasource_schema"]
+
+[[permission]]
+identifier = "deny-datasource-schema"
+description = "Denies the datasource_schema command without any pre-configured scope."
+commands.deny = ["datasource_schema"]

@@ -1,0 +1,5 @@
+# Arquivos usados dentro dos containers Linux precisam de LF.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary

@@ -1,0 +1,104 @@
+# Ambiente Docker do GraphLab.
+#
+#   docker compose up -d postgres mysql        bancos de demonstração (portas 5432 e 3306)
+#   docker compose run --rm test               build do frontend + testes Rust, com Postgres e MySQL
+#   docker compose run --rm dev                shell com o toolchain completo
+#   docker compose -f docker-compose.yml -f docker-compose.gui.yml run --rm dev sh -c "npm ci && npm run tauri dev"
+#                                              abre a janela do app via WSLg/X11 (ver README)
+
+name: graphlab
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  environment:
+    GRAPHLAB_SECRET_BACKEND: memory
+    GRAPHLAB_DATA_DIR: /data
+    GRAPHLAB_IT: "1"
+    GRAPHLAB_IT_PG_HOST: postgres
+    GRAPHLAB_IT_PG_PORT: "5432"
+    GRAPHLAB_IT_MYSQL_HOST: mysql
+    GRAPHLAB_IT_MYSQL_PORT: "3306"
+  depends_on:
+    postgres:
+      condition: service_healthy
+    mysql:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: graphlab_demo
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/seed/postgres:/docker-entrypoint-initdb.d:ro
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d graphlab_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: graphlab_demo
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker/seed/mysql:/docker-entrypoint-initdb.d:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  test:
+    <<: *app
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: test
+    profiles: ["test"]
+    volumes:
+      - cargo-registry:/usr/local/cargo/registry
+      - test-target:/app/src-tauri/target
+
+  dev:
+    <<: *app
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: dev
+    profiles: ["dev"]
+    stdin_open: true
+    tty: true
+    environment:
+      GRAPHLAB_SECRET_BACKEND: memory
+      GRAPHLAB_DATA_DIR: /data
+      GRAPHLAB_IT: "1"
+      GRAPHLAB_IT_PG_HOST: postgres
+      GRAPHLAB_IT_MYSQL_HOST: mysql
+    volumes:
+      - .:/app
+      # dependências compiladas para Linux ficam em volumes, separadas das do Windows
+      - dev-node-modules:/app/node_modules
+      - dev-target:/app/src-tauri/target
+      - cargo-registry:/usr/local/cargo/registry
+      - app-data:/data
+
+volumes:
+  pg-data:
+  mysql-data:
+  cargo-registry:
+  test-target:
+  dev-target:
+  dev-node-modules:
+  app-data:

@@ -1,0 +1,21 @@
+# Override opcional para abrir a janela do Tauri que roda dentro do container.
+#
+# Docker Desktop no Windows (WSL 2 + WSLg): funciona como está.
+# Linux nativo: troque os volumes por `/tmp/.X11-unix:/tmp/.X11-unix` e rode `xhost +local:`.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.gui.yml run --rm dev \
+#     sh -c "npm ci && npm run tauri dev"
+
+services:
+  dev:
+    environment:
+      DISPLAY: ":0"
+      WAYLAND_DISPLAY: wayland-0
+      XDG_RUNTIME_DIR: /mnt/wslg/runtime-dir
+      PULSE_SERVER: /mnt/wslg/PulseServer
+      # WebKitGTK costuma falhar com aceleração de GPU dentro de container
+      WEBKIT_DISABLE_COMPOSITING_MODE: "1"
+      WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+    volumes:
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
+      - /run/desktop/mnt/host/wslg:/mnt/wslg

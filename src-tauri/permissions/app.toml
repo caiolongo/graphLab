@@ -1,0 +1,22 @@
+# Conjunto com todos os comandos IPC do app. Só a janela principal recebe (capabilities/main.json).
+[[set]]
+identifier = "app-ipc"
+description = "Todos os comandos IPC do graphlab"
+permissions = [
+  "allow-app-info",
+  "allow-datasource-list",
+  "allow-datasource-save",
+  "allow-datasource-delete",
+  "allow-datasource-test",
+  "allow-datasource-schema",
+  "allow-query-list",
+  "allow-query-save",
+  "allow-query-delete",
+  "allow-query-validate",
+  "allow-query-run",
+  "allow-query-preview",
+  "allow-dashboard-list",
+  "allow-dashboard-get",
+  "allow-dashboard-save",
+  "allow-dashboard-delete",
+]
